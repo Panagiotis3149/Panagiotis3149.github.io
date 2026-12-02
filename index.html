@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>Panagiotis3149</title>
     <link rel="icon" href="pfp.png" type="image/svg+xml">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <style>
         :root {
             --accent: #8b5cf6;
@@ -30,6 +30,8 @@
             width: 100%; height: 100%;
             z-index: 0;
         }
+
+        #bg[hidden] { display: none; }
 
         /* ── Centering wrapper ── */
         .center-wrap {
@@ -278,32 +280,50 @@
             white-space: nowrap; border: 0;
         }
 
-        /* ══════════════  MOBILE  ══════════════ */
-        @media (max-width: 720px) {
+        /* Phones and short, touch-first landscape viewports. */
+        @media (max-width: 720px), (max-height: 480px) and (hover: none) {
+            html, body {
+                height: auto;
+                overflow: visible;
+            }
+
+            body {
+                background: radial-gradient(ellipse at 50% 70%, #25153f, var(--bg) 72%);
+            }
+
+            #bg {
+                position: fixed;
+                pointer-events: none;
+            }
+
             .center-wrap {
-                align-items: flex-end;
-                padding: 0 0 env(safe-area-inset-bottom, 0);
+                position: relative;
+                inset: auto;
+                min-height: 100vh;
+                min-height: 100dvh;
+                flex-direction: column;
+                align-items: stretch;
+                justify-content: flex-end;
+                padding: calc(12px + env(safe-area-inset-top, 0px))
+                         env(safe-area-inset-right, 0px)
+                         0
+                         env(safe-area-inset-left, 0px);
             }
 
             .liquidGL {
-                width: 100% !important;
-                max-width: 100% !important;
-                min-width: unset !important;
-                min-height: unset !important;
+                width: 100%;
+                max-width: none;
+                min-width: 0;
+                min-height: 0;
                 border-radius: 24px 24px 0 0;
-                padding: 28px 20px calc(20px + env(safe-area-inset-bottom, 0));
-                background: rgba(255, 255, 255, 0.06);
+                padding: 24px clamp(10px, 4vw, 20px)
+                         calc(20px + env(safe-area-inset-bottom, 0px));
+                background: rgba(18, 14, 29, 0.72);
             }
 
             .liquidGL::before {
-                border-radius: 26px 26px 0 0;
-            }
-
-            .liquidGL:hover {
-                border-color: rgba(var(--ar), 0.12);
-                box-shadow:
-                        0 12px 40px rgba(0, 0, 0, 0.6),
-                        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+                border-radius: inherit;
+                animation: none;
             }
 
             .pfp {
@@ -313,58 +333,65 @@
             }
 
             h1 {
-                font-size: 20px;
+                font-size: clamp(18px, 5vw, 22px);
                 margin-bottom: 6px;
+                overflow-wrap: anywhere;
+                max-width: 100%;
             }
 
             p.desc {
-                font-size: 13px;
-                margin-bottom: 28px;
-                opacity: 0.8;
+                font-size: 14px;
+                max-width: 100%;
+                margin-bottom: 20px;
             }
 
             .btn-row {
-                gap: 14px;
-                flex-wrap: nowrap;
+                width: 100%;
+                gap: 12px 6px;
+                flex-wrap: wrap;
+            }
+
+            .btn-wrap {
+                flex: 0 0 60px;
+                flex-direction: column-reverse;
+                gap: 6px;
             }
 
             .icon-link {
-                width: 50px;
-                height: 50px;
+                width: 48px;
+                height: 48px;
                 border-radius: 14px;
             }
 
-            /* Labels always visible below on mobile */
-            .btn-label {
-                bottom: auto;
-                top: calc(100% + 10px);
-                transform: translateX(-50%);
-                opacity: 0.6;
+            /* Keep labels in the layout so wrapping and safe areas cannot clip them. */
+            .btn-label, .btn-wrap:hover .btn-label {
+                position: static;
+                transform: none;
+                opacity: 0.85;
+                white-space: normal;
+                overflow-wrap: anywhere;
+                max-width: 100%;
                 font-size: 10px;
-                letter-spacing: 0.7px;
+                letter-spacing: 0.4px;
                 transition: none;
-            }
-
-            .btn-wrap:hover .btn-label {
-                opacity: 0.6;
-                transform: translateX(-50%);
-            }
-
-            .btn-wrap:nth-child(1) .btn-label,
-            .btn-wrap:nth-child(2) .btn-label,
-            .btn-wrap:nth-child(3) .btn-label,
-            .btn-wrap:nth-child(4) .btn-label {
-                animation: none;
             }
         }
 
-        @media (max-width: 360px) {
-            .icon-link { width: 44px; height: 44px; }
-            .btn-row { gap: 10px; }
-            .pfp { width: 60px; height: 60px; }
-            h1 { font-size: 18px; }
-            p.desc { margin-bottom: 22px; }
-            .btn-label { top: calc(100% + 8px); font-size: 9px; }
+        @media (max-width: 310px) {
+            .btn-row {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 60px));
+            }
+        }
+
+        @media (max-height: 480px) and (hover: none) {
+            .liquidGL { padding-top: 16px; }
+            .pfp { width: 56px; height: 56px; margin-bottom: 8px; }
+            p.desc { margin-bottom: 14px; }
+        }
+
+        @media (hover: none) {
+            .pfp:hover, .icon-link:hover:not(:active) { transform: none; }
         }
 
         /* ── Reduced motion ── */
@@ -415,7 +442,11 @@
 
 <script id="fragmentShader" type="x-shader/x-fragment">
     #ifdef GL_ES
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
     precision highp float;
+    #else
+    precision mediump float;
+    #endif
     #endif
     uniform float time;
     uniform vec2 resolution;
@@ -460,9 +491,16 @@
         var gl = canvas.getContext('webgl', { preserveDrawingBuffer: true, alpha: false });
         if (!gl) return;
 
+        var compact = window.matchMedia('(max-width: 720px), (max-height: 480px) and (hover: none)');
+
         function resize() {
-            canvas.width  = window.innerWidth;
-            canvas.height = window.innerHeight;
+            var width = canvas.clientWidth || window.innerWidth;
+            var height = canvas.clientHeight || window.innerHeight;
+            var scale = compact.matches ? Math.min(0.85, 800 / Math.max(width, height, 1)) : 1;
+            var nextWidth = Math.max(1, Math.round(width * scale));
+            var nextHeight = Math.max(1, Math.round(height * scale));
+            if (canvas.width !== nextWidth) canvas.width = nextWidth;
+            if (canvas.height !== nextHeight) canvas.height = nextHeight;
             gl.viewport(0, 0, canvas.width, canvas.height);
         }
         resize();
@@ -478,6 +516,10 @@
         gl.attachShader(prog, makeShader('vertexShader',   gl.VERTEX_SHADER));
         gl.attachShader(prog, makeShader('fragmentShader', gl.FRAGMENT_SHADER));
         gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+            canvas.hidden = true;
+            return;
+        }
         gl.useProgram(prog);
 
         var buf = gl.createBuffer();
@@ -501,6 +543,9 @@
         })(0);
 
         window.addEventListener('resize', resize);
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(resize).observe(canvas);
+        }
     })();
 </script>
 
