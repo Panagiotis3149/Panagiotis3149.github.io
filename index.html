@@ -302,22 +302,22 @@
                 min-height: 100vh;
                 min-height: 100dvh;
                 flex-direction: column;
-                align-items: stretch;
-                justify-content: flex-end;
+                align-items: center;
+                justify-content: center;
                 padding: calc(12px + env(safe-area-inset-top, 0px))
-                         env(safe-area-inset-right, 0px)
-                         0
-                         env(safe-area-inset-left, 0px);
+                         calc(12px + env(safe-area-inset-right, 0px))
+                         calc(12px + env(safe-area-inset-bottom, 0px))
+                         calc(12px + env(safe-area-inset-left, 0px));
             }
 
             .liquidGL {
                 width: 100%;
-                max-width: none;
+                max-width: 440px;
                 min-width: 0;
-                min-height: 0;
-                border-radius: 24px 24px 0 0;
-                padding: 24px clamp(10px, 4vw, 20px)
-                         calc(20px + env(safe-area-inset-bottom, 0px));
+                min-height: clamp(320px, 52vh, 420px);
+                min-height: clamp(320px, 52svh, 420px);
+                flex: 0 0 auto;
+                padding: 32px clamp(10px, 4vw, 20px);
                 background: rgba(18, 14, 29, 0.72);
             }
 
@@ -352,7 +352,7 @@
             }
 
             .btn-wrap {
-                flex: 0 0 60px;
+                flex: 0 0 58px;
                 flex-direction: column-reverse;
                 gap: 6px;
             }
@@ -372,20 +372,20 @@
                 overflow-wrap: anywhere;
                 max-width: 100%;
                 font-size: 10px;
-                letter-spacing: 0.4px;
+                letter-spacing: 0.35px;
                 transition: none;
             }
         }
 
-        @media (max-width: 310px) {
+        @media (max-width: 319px) {
             .btn-row {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 60px));
             }
         }
 
-        @media (max-height: 480px) and (hover: none) {
-            .liquidGL { padding-top: 16px; }
+        @media (max-width: 720px) and (max-height: 360px), (max-height: 480px) and (hover: none) {
+            .liquidGL { min-height: 0; padding-block: 18px; }
             .pfp { width: 56px; height: 56px; margin-bottom: 8px; }
             p.desc { margin-bottom: 14px; }
         }
